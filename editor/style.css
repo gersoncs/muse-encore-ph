@@ -1350,7 +1350,7 @@ dialog.about h2 { font-size: 20px; margin: 0; }
     position: absolute;
     z-index: 2;
     pointer-events: none;
-    background: rgba(48, 102, 253, .7);
+    background: rgba(29, 122, 94, .75);
 }
 .loop-marker { position: absolute; z-index: 2; pointer-events: none; overflow: visible; }
 .mute-button .tool-icon { position: relative; }
@@ -1551,8 +1551,8 @@ dialog.project-properties .dialog-buttons .spacer { flex: 1; }
     position: absolute;
     z-index: 1;
     pointer-events: none;
-    background: rgba(48, 102, 253, .12);
-    border: 2px solid rgba(48, 102, 253, .6);
+    background: rgba(29, 122, 94, .12);
+    border: 2px solid rgba(29, 122, 94, .6);
     border-radius: 3px;
     box-sizing: border-box;
     transition: left .15s, top .15s, width .15s;
