@@ -202,7 +202,7 @@ export function App(): React.JSX.Element {
             <div id="chrome" ref={chromeRef} className="chrome">
                 <div className="menu-row">
                     <MenuBar menus={appMenu(toolbarMenuItems)} />
-                    <a className="donate" href="https://ko-fi.com/partiturashimnario" target="_blank" rel="noopener">
+                    <a className="donate" href="https://ko-fi.com/partiturashimnario/tip" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.5c0 6.2-8.5 11.1-8.5 11.1z" /></svg>
                         {webtr('Donate')}
                     </a>
