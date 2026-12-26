@@ -60,6 +60,11 @@ const TEXT_FONTS: FontFile[] = [
     { family: 'FreeSans', path: 'freefont/FreeSans.ttf' },
     { family: 'MScoreTabulature', path: 'mscoretab/mscoreTab.ttf' },
     { family: 'MScoreBC', path: 'mscorebc/mscore-BC.ttf' }, // C++ registers it as "MscoreBC" (Qt matches case-insensitively)
+    // Partituras Himnario: the text fonts of the Sostenido style (SIL OFL 1.1)
+    { family: 'Cinzel Medium', path: 'sostenido/Cinzel-Medium.ttf' },
+    { family: 'Marcellus', path: 'sostenido/Marcellus-Regular.ttf' },
+    { family: 'Viga', path: 'sostenido/Viga-Regular.ttf' },
+    { family: 'Encode Sans SC Condensed Thin', path: 'sostenido/EncodeSansSC-CondensedThin.ttf' },
     { family: 'MusescoreIcon', path: 'musescoreicon/MusescoreIcon.ttf' }, // the UI icon font (layout break icons)
 ]
 

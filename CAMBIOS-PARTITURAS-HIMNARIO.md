@@ -9,3 +9,4 @@ Cambios, 25 de diciembre de 2026:
 - La pantalla de inicio del editor tiene sus textos en español.
 - La carpeta `partituras/` se publica junto al editor. Su contenido es de su autor y no está bajo la GPL.
 - Botón «Donar» en la barra del editor, hacia la página de Ko-fi del blog.
+- Letras del estilo Sostenido incluidas en `fonts/sostenido/`: Cinzel Medium, Marcellus, Viga y Encode Sans SC (licencia SIL OFL 1.1).
