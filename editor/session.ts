@@ -18,6 +18,7 @@ import { baseName, isMsczName, msczFileName, pickFileToOpen, saveToComputer, wri
 import { showMessage } from './components/MessageBox'
 import { fileInputAccept } from '../shared/fileinput'
 import { arg, qtrc, webtr } from './i18n'
+import HOUSE_STYLE from './assets/sostenido.mss?raw'
 import {
     clearScore, currentMasterScore, currentScore, fontsReady, handlers, hideBusy, resumeBusy, scoreChanged, scoreSaved, setScoreName, setStatus, showBusy,
     showScore, viewShown,
@@ -300,8 +301,13 @@ async function whileBusyHidden<T>(question: () => Promise<T>): Promise<T> {
  * a MuseScore file (loadScore) or a file of an import format (importScore with the import style of the settings,
  * NotationProject::doImport), by the suffix of its name
  */
+/** a new score, with the style of Partituras Himnario (editor/assets/sostenido.mss) */
+function newScore(options: NewScoreOptions): MasterScore {
+    return createScore({ ...options, style: HOUSE_STYLE })
+}
+
 async function loadFileData(data: ArrayBuffer, name: string): Promise<MasterScore> {
-    const s = await openScoreFile(data, name, { interactive: importInteractive, style: settings().import.styleFile?.content ?? null })
+    const s = await openScoreFile(data, name, { interactive: importInteractive, style: settings().import.styleFile?.content ?? HOUSE_STYLE })
     const migration = await migrationOptions(s)
     layoutScore(s, { migration, templateFile })
     return s
@@ -500,7 +506,7 @@ export async function openStored(id: string): Promise<boolean> {
         if (autosave) {
             return unsaved(await loadFileData(autosave.data, msczFileName(entry.name)))
         }
-        return 'data' in content ? loadFileData(content.data, entry.name) : unsaved(createScore(content.options))
+        return 'data' in content ? loadFileData(content.data, entry.name) : unsaved(newScore(content.options))
     })
     if (!s) {
         return true
@@ -522,7 +528,7 @@ export async function createNewScore(options: NewScoreOptions): Promise<void> {
         return
     }
     // a new score is unsaved (NotationProject::markAsNewlyCreated)
-    const s = await load(name, () => unsaved(createScore(options)))
+    const s = await load(name, () => unsaved(newScore(options)))
     if (!s) {
         return
     }

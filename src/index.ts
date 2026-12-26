@@ -712,6 +712,8 @@ export interface NewScoreOptions {
     templateMscx?: string
     /** the score_style.mss of the template's directory (MuseScore reads it with the template, it holds the style) */
     templateStyle?: string
+    /** the content of a style file (.mss) for the new score; not used with a template, which has its own style */
+    style?: string
     /** Key -7..7 (C♭ major .. C♯ major), KEY_ATONAL for open/atonal */
     key: number
     timesig: { numerator: number; denominator: number }
@@ -764,6 +766,7 @@ export function createScore(options: NewScoreOptions): MasterScore {
     projectOptions.composer = options.composer ?? ''
     projectOptions.lyricist = options.lyricist ?? ''
     projectOptions.copyright = options.copyright ?? ''
+    projectOptions.style = options.style ?? null
     if (options.templateMscx !== undefined) {
         const encoder = new TextEncoder()
         projectOptions.template = {

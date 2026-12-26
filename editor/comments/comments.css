@@ -140,9 +140,9 @@
 }
 
 :root {
-    --comment-active-color: #3066FD;
+    --comment-active-color: #1D7A5E;
     --comment-subtle-color: #d4d7dc;
-    --comment-popover-bg: #E6EBFF;
+    --comment-popover-bg: #E5F5EE;
 }
 
 @media print { .comment-marker, .comment-popover, .comment-line { display: none; } }

@@ -6895,5 +6895,14 @@
     "zh_CN": "乐谱的乐器不同。选择乐谱 B 中与乐谱 A 的每个乐器进行比较的乐器。",
     "zh_HK": "樂譜的樂器不同。選擇樂譜 B 中與樂譜 A 的每個樂器進行比較的樂器。",
     "zh_TW": "樂譜的樂器不同。選擇樂譜 B 中與樂譜 A 的每個樂器進行比較的樂器。"
+  },
+  "Scores you open or create are kept in this browser and appear here. You can also drop a MuseScore, MusicXML, MIDI, Capella or Guitar Pro file anywhere in this window.": {
+    "es": "Las partituras que abras o crees se guardan en este navegador y aparecen aquí. También puedes soltar en esta ventana un archivo de MuseScore, MusicXML, MIDI, Capella o Guitar Pro."
+  },
+  "Clear list…": {
+    "es": "Vaciar la lista…"
+  },
+  "new score": {
+    "es": "partitura nueva"
   }
 }

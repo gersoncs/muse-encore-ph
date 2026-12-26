@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { removeAllScores, removeScore, useScores, type ScoreEntry } from '../db'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { baseName } from '../files'
-import { qtrc, useLanguage } from '../i18n'
+import { qtrc, useLanguage, webtr } from '../i18n'
 import { chooseFile, dismissError, forgetScore, openStored, showNewScoreDialog, useSession } from '../session'
 import { updateSettings, useSettings } from '../settings'
 
@@ -167,7 +167,7 @@ export function ScoresPage(): React.JSX.Element {
                                         </button>
                                     </td>
                                     <td className="muted">{timeAgo(e.opened)}</td>
-                                    <td className="muted">{e.source === 'new' && !e.size ? 'new score' : fileSize(e.size)}</td>
+                                    <td className="muted">{e.source === 'new' && !e.size ? webtr('new score') : fileSize(e.size)}</td>
                                     <td>
                                         <button className="icon" title="Remove from list" aria-label={`Remove ${displayName(e)} from the list`}
                                             onClick={() => remove(e)}>{ICON.close}</button>
@@ -179,15 +179,14 @@ export function ScoresPage(): React.JSX.Element {
                 )}
                 {scores !== undefined && !scores.length && (
                     <p className="home-hint muted">
-                        Scores you open or create are kept in this browser and appear here. You can also drop a
-                        MuseScore, MusicXML, MIDI, Capella or Guitar Pro file anywhere in this window.
+                        {webtr('Scores you open or create are kept in this browser and appear here. You can also drop a MuseScore, MusicXML, MIDI, Capella or Guitar Pro file anywhere in this window.')}
                     </p>
                 )}
             </div>
 
             <div className="home-footer">
                 {!!scores?.length && (
-                    <button className="secondary" onClick={() => setConfirm({ kind: 'all' })}>Clear list…</button>
+                    <button className="secondary" onClick={() => setConfirm({ kind: 'all' })}>{webtr('Clear list…')}</button>
                 )}
                 <span className="spacer" />
                 <button className="secondary" onClick={() => void chooseFile()}>{qtrc('project', 'Open other…')}</button>

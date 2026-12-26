@@ -46,6 +46,7 @@ jobs:
           sed "s/__VERSION__/$(node -p "require('./package.json').version")/g" .github/pages/index.html > _site/index.html
           cp logo/muse-encore-logo.svg _site/logo.svg
           touch _site/.nojekyll
+          cp -R partituras _site/partituras
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

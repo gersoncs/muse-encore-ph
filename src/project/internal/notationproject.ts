@@ -23,6 +23,8 @@ export class ProjectCreateOptions {
     composer = ''
     lyricist = ''
     copyright = ''
+    /** the content of the style file of new scores (C++ the default style file of the preferences); not used with a template */
+    style: string | null = null
 
     /**
      * C++ templatePath: here the contents of the template's files (the .mscx file and, if there is one, the
@@ -74,6 +76,9 @@ export class NotationProject {
         // Create new engraving project
         const masterScore = new MasterScore()
         this.m_masterScore = masterScore
+        if (projectOptions.style) {
+            masterScore.loadStyle(projectOptions.style)
+        }
         setupScoreMetaTags(masterScore, projectOptions)
 
         // Setup new master score

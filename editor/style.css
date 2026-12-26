@@ -21,14 +21,15 @@
     --muted: #6b7280;
     --border: #dfe2e7;
     --hover: #eef0f3;
-    --active: #E6EBFF;
-    --accent: #3066FD;
+    --active: #E5F5EE;
+    --accent: #1D7A5E;
+    --on-accent: #ffffff;
     --page-shadow: 0 1px 2px rgba(15, 23, 42, .08), 0 4px 16px rgba(15, 23, 42, .10);
     --radius: 6px;
     --page-gap: 24px;
     --backdrop: rgba(15, 23, 42, .18);
     --danger: #d33a2c;
-    --selected: #d5e2fb;
+    --selected: #CFEADD;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,12 +40,13 @@
         --muted: #9aa1ab;
         --border: #363a41;
         --hover: #31353b;
-        --active: #2f3a50;
-        --accent: #92ADFF;
+        --active: #20382F;
+        --accent: #72D0B2;
+        --on-accent: #06241B;
         --page-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 6px 20px rgba(0, 0, 0, .35);
         --backdrop: rgba(0, 0, 0, .45);
         --danger: #e5574a;
-        --selected: #2f4670;
+        --selected: #27503F;
     }
 }
 
@@ -381,7 +383,7 @@ main.hand.dragging { cursor: grabbing; user-select: none; }
     padding: 1px 7px;
     border-radius: 9px;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font: 600 11px/16px system-ui, sans-serif;
 }
 .jump-preview-label::before { content: "\21AA\00A0"; }
@@ -613,7 +615,7 @@ button.primary, button.secondary {
     padding: 5px 16px;
     border-radius: var(--radius);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     white-space: nowrap;
 }
 
@@ -1311,7 +1313,7 @@ dialog.about h2 { font-size: 20px; margin: 0; }
 .speed-popup .number-with-unit input { width: 64px; }
 .speed-popup input[type="range"] { grid-column: 1 / -1; width: 100%; }
 
-/* NotationConfiguration::playbackCursorColor: the selection color of voice 1 (here #3066FD, shared/colors.ts; MuseScore #0065BF) with alpha 178 */
+/* NotationConfiguration::playbackCursorColor: the selection color of voice 1 (here #1D7A5E, shared/colors.ts; MuseScore #0065BF) with alpha 178 */
 .playback-cursor {
     position: absolute;
     z-index: 2;
@@ -1410,7 +1412,7 @@ dialog.edit-pitch form, dialog.edit-pitch .dialog-buttons { margin-top: 12px; }
 .pitch-table { border-collapse: collapse; font-size: 12px; width: 100%; }
 .pitch-table th { color: var(--muted); font-weight: normal; padding: 2px 4px; white-space: nowrap; }
 .pitch-table td { text-align: center; padding: 3px 2px; border: 1px solid var(--border); cursor: default; }
-.pitch-table td[aria-selected="true"] { background: var(--accent); color: #fff; }
+.pitch-table td[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
 .pitch-table td:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 dialog.edit-string-data { width: min(460px, calc(100vw - 32px)); }
